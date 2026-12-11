@@ -1,23 +1,24 @@
 .cartao-indicador {
-    background-color: white;
-    border: 1px solid #ddd;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0f766e;
     border-radius: 8px;
-    padding: 20px;
-    margin: 20px;
-    min-width: 180px;
+    padding: 22px 24px;
+    min-width: 200px;
     flex: 1;
-    box-shadow: 0 2px 5px #00000010;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .cartao-indicador h3 {
-    color: #555;
-    font-size: 16px;
-    margin-top: 0;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
 }
 
 .cartao-indicador p {
     color: #0f766e;
-    font-size: 30px;
-    font-weight: bold;
-    margin-bottom: 0;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
 }

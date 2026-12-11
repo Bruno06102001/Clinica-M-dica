@@ -1,49 +1,51 @@
 .pagina-pacientes {
-    padding: 24px;
+    width: 100%;
 }
 
 .cabecalho-pacientes {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     gap: 16px;
 }
 
 .cabecalho-pacientes h1 {
-    font-size: 28px;
-    color: #343a40;
+    font-size: 24px;
+    color: #0f766e;
+    margin: 0;
 }
 
 .tabela-pacientes {
     width: 100%;
     border-collapse: collapse;
-    background-color: white;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .tabela-pacientes th,
 .tabela-pacientes td {
-    padding: 14px;
+    padding: 14px 16px;
     text-align: left;
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .tabela-pacientes th {
-    background-color: #f1f3f5;
+    background-color: #0f766e;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-.botao-acao {
-    padding: 7px 12px;
-    margin-right: 8px;
-    border: none;
-    border-radius: 4px;
-    background-color: #198754;
-    color: white;
-    cursor: pointer;
+.tabela-pacientes td {
+    color: #334155;
+    font-size: 15px;
 }
 
-.botao-excluir {
-    background-color: #dc3545;
+.tabela-pacientes tbody tr:hover {
+    background-color: #f0fdfa;
 }
 
 @media (max-width: 600px) {
@@ -54,7 +56,7 @@
 
     .tabela-pacientes th,
     .tabela-pacientes td {
-        padding: 8px;
+        padding: 10px 8px;
         font-size: 13px;
     }
 }

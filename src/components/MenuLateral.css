@@ -1,45 +1,82 @@
 .menu-lateral {
-    width: 220px;
-    min-height: 300px;
-    background-color: #ccfbf1;
-    padding: 20px;
+    width: 230px;
+    background-color: #ffffff;
+    border-right: 1px solid #d1fae5;
+    padding: 24px 16px;
 }
 
 .menu-lateral h2 {
-    color: #0f766e;
-    font-size: 20px;
+    color: #64748b;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 14px 12px;
 }
 
 .menu-lateral ul {
     list-style: none;
     padding: 0;
+    margin: 0;
 }
 
 .menu-lateral li {
-    margin-bottom: 15px;
+    margin-bottom: 6px;
 }
 
 .menu-lateral a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 6px;
     text-decoration: none;
-    color: #333;
-    font-size: 16px;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .menu-lateral a:hover {
+    background-color: #f0fdfa;
     color: #0f766e;
 }
 
 .menu-lateral button {
     width: 100%;
     padding: 10px;
-    margin-top: 20px;
-    background-color: #dc3545;
-    color: white;
-    border: none;
-    border-radius: 5px;
+    margin-top: 10px;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .menu-lateral button:hover {
-    background-color: #b02a37;
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .menu-lateral {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #d1fae5;
+        padding: 16px;
+    }
+
+    .menu-lateral ul {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .menu-lateral li {
+        margin-bottom: 0;
+    }
+
+    .menu-lateral br {
+        display: none;
+    }
 }

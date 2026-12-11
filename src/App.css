@@ -1,78 +1,62 @@
-body {
-  margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #eef6f5;
-  color: #1f2937;
-}
-
-.cabecalho {
+.botao-acao {
+  padding: 6px 12px;
+  margin-right: 8px;
+  border: none;
+  border-radius: 5px;
   background-color: #0d9488;
-  padding: 24px;
-  border-bottom: 4px solid #115e59;
-  letter-spacing: 0.5px;
-}
-
-.menu-lateral {
-  background-color: #e6f4f1;
-  padding: 24px 20px;
-  border-right: 2px solid #99f6e4;
-}
-
-.menu-lateral li {
-  margin-bottom: 18px;
-}
-
-.menu-lateral a {
-  display: block;
-  padding: 8px 12px;
-  border-radius: 8px;
+  color: #ffffff;
+  font-size: 13px;
   font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
-.menu-lateral a:hover {
-  background-color: #ccfbf1;
-  color: #0f766e;
-}
-
-.conteudo {
-  padding: 32px;
-  background-color: #f4f9f9;
-}
-
-.cartao-indicador {
-  border: 2px solid #99f6e4;
-  border-radius: 14px;
-  padding: 24px;
-  margin: 10px 0;
-}
-
-.botao {
-  background-color: #0d9488;
-  border: 2px solid #0f766e;
-  border-radius: 10px;
-  padding: 12px 22px;
-  font-weight: 600;
-}
-
-.botao:hover {
+.botao-acao:hover {
   background-color: #0f766e;
 }
 
-.formulario-login {
-  border: 2px solid #99f6e4;
-  border-radius: 16px;
-  padding: 36px;
+.botao-excluir {
+  background-color: #dc3545;
+  margin-right: 0;
 }
 
-.campo-texto input {
-  border: 1.5px solid #cbd5e1;
+.botao-excluir:hover {
+  background-color: #b02a37;
+}
+
+.cartao-formulario {
+  background-color: #ffffff;
+  max-width: 540px;
+  padding: 28px 32px;
   border-radius: 8px;
-  padding: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-.tabela-pacientes,
-.tabela-medicos {
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  overflow: hidden;
+.cartao-formulario h1 {
+  font-size: 22px;
+  color: #0f766e;
+  margin: 0 0 20px 0;
+}
+
+.botoes-formulario {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.botao-cancelar {
+  background-color: #e2e8f0;
+  color: #334155;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.botao-cancelar:hover {
+  background-color: #cbd5e1;
 }

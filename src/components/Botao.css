@@ -1,12 +1,13 @@
 .botao {
   background-color: #0f766e;
-  color: white;
+  color: #ffffff;
   padding: 10px 20px;
   border: none;
   border-radius: 6px;
-  font-size: 16px;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  margin: 5px;
+  transition: background-color 0.2s;
 }
 
 .botao:hover {

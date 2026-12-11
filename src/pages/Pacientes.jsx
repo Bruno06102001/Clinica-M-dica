@@ -1,20 +1,57 @@
+import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { supabase } from '../supabase'
 import PaginaLayout from '../components/PaginaLayout'
 import Botao from '../components/Botao'
 import './Pacientes.css'
 
 function Pacientes() {
-    const pacientes = [
-        { id: 1, nome: 'Ana Souza', email: 'ana@email.com', telefone: '(81) 98585-1111' },
-        { id: 2, nome: 'Carlos Oliveira', email: 'carlos@email.com', telefone: '(24) 98585-2222' },
-        { id: 3, nome: 'Mariana Santos', email: 'mariana@email.com', telefone: '(21) 98585-3333' }
-    ]
+    const [pacientes, setPacientes] = useState([])
+    const navegar = useNavigate()
+
+    async function carregarPacientes() {
+        const { data, error } = await supabase
+            .from('pacientes')
+            .select('*')
+            .order('id', { ascending: true })
+
+        if (error) {
+            alert('Erro ao carregar pacientes: ' + error.message)
+            return
+        }
+
+        setPacientes(data)
+    }
+
+    useEffect(() => {
+        carregarPacientes()
+    }, [])
+
+    async function excluirPaciente(id) {
+        const confirmar = window.confirm('Tem certeza que deseja excluir este paciente?')
+        if (!confirmar) return
+
+        const { error } = await supabase
+            .from('pacientes')
+            .delete()
+            .eq('id', id)
+
+        if (error) {
+            alert('Erro ao excluir paciente: ' + error.message)
+            return
+        }
+
+        carregarPacientes()
+    }
 
     return (
         <PaginaLayout>
             <div className="pagina-pacientes">
                 <div className="cabecalho-pacientes">
                     <h1>Pacientes cadastrados</h1>
-                    <Botao type="button">Novo paciente</Botao>
+                    <Botao type="button" onClick={() => navegar('/novopaciente')}>
+                        Novo paciente
+                    </Botao>
                 </div>
 
                 <table className="tabela-pacientes">
@@ -27,21 +64,33 @@ function Pacientes() {
                         </tr>
                     </thead>
                     <tbody>
-                        {pacientes.map((paciente) => (
-                            <tr key={paciente.id}>
-                                <td>{paciente.nome}</td>
-                                <td>{paciente.email}</td>
-                                <td>{paciente.telefone}</td>
-                                <td>
-                                    <button className="botao-acao">
-                                        Editar
-                                    </button>
-                                    <button className="botao-acao botao-excluir">
-                                        Excluir
-                                    </button>
-                                </td>
+                        {pacientes.length === 0 ? (
+                            <tr>
+                                <td colSpan="4">Nenhum paciente cadastrado.</td>
                             </tr>
-                        ))}
+                        ) : (
+                            pacientes.map((paciente) => (
+                                <tr key={paciente.id}>
+                                    <td>{paciente.nome}</td>
+                                    <td>{paciente.email}</td>
+                                    <td>{paciente.telefone}</td>
+                                    <td>
+                                        <button
+                                            className="botao-acao"
+                                            onClick={() => navegar(`/editarpaciente/${paciente.id}`)}
+                                        >
+                                            Editar
+                                        </button>
+                                        <button
+                                            className="botao-acao botao-excluir"
+                                            onClick={() => excluirPaciente(paciente.id)}
+                                        >
+                                            Excluir
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))
+                        )}
                     </tbody>
                 </table>
             </div>

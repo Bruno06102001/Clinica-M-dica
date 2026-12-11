@@ -1,11 +1,13 @@
 .cabecalho {
   background-color: #0f766e;
-  color: white;
-  padding: 20px;
-  text-align: center;
+  color: #ffffff;
+  padding: 18px 32px;
+  border-bottom: 3px solid #115e59;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .cabecalho h1 {
   margin: 0;
-  font-size: 26px;
+  font-size: 22px;
+  font-weight: 600;
 }

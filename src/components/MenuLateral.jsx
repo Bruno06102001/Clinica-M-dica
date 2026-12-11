@@ -1,5 +1,6 @@
 import './MenuLateral.css'
 import { useNavigate } from 'react-router-dom'
+import { supabase } from '../supabase'
 
 function MenuLateral() {
     const navegar = useNavigate()
@@ -19,7 +20,16 @@ function MenuLateral() {
         navegar('/medicos')
     }
 
-    function sair() {
+    async function sair() {
+        const { error } = await supabase.auth.signOut()
+
+        console.log('Usuário fez logout no Supabase')
+
+        if (error) {
+            alert('Erro ao sair do sistema!')
+            return
+        }
+
         navegar('/')
     }
 
